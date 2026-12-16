@@ -1,13 +1,13 @@
-<html lang="tr">
+<html lang="TR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="İtfaiye Malzeme" />
+  <meta name="apple-mobile-web-app-title" content="İTFAİYE MALZEME" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>İtfaiye Araç Malzeme ve Değişim Takip</title>
+  <title>İTFAİYE ARAÇ MALZEME VE DEĞİŞİM TAKİP</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -29,6 +29,7 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      text-transform: uppercase;
     }
 
     html, body {
@@ -495,14 +496,14 @@
 <body>
 <div class="container">
   <header id="topBar">
-    <h1>🚒 İtfaiye Araç Malzeme ve Değişim</h1>
-    <div id="syncStatus" class="sync-status">Bağlanıyor...</div>
+    <h1>🚒 İTFAİYE ARAÇ MALZEME VE DEĞİŞİM</h1>
+    <div id="syncStatus" class="sync-status">BAĞLANIYOR...</div>
   </header>
 
   <!-- FORM ALANI -->
   <div class="card form-card" id="formSection">
     <div class="card-header">
-      <div class="card-title" id="formTitle">Yeni Malzeme / Değişim Kaydı</div>
+      <div class="card-title" id="formTitle">YENİ MALZEME / DEĞİŞİM KAYDI</div>
     </div>
     <input type="hidden" id="editRowIndex" value="" />
     <input type="hidden" id="originalQty" value="0" />
@@ -525,7 +526,7 @@
 
       <div class="form-group">
         <label>MALZEME ADI</label>
-        <input type="text" id="malzemeAdi" placeholder="Örn: Turbo Nozul" autocomplete="off" />
+        <input type="text" id="malzemeAdi" placeholder="ÖRN: TURBO NOZUL" autocomplete="off" oninput="forceUpperInput(this)" />
       </div>
 
       <div class="form-group">
@@ -564,36 +565,36 @@
 
       <div class="form-group span-2">
         <label>AÇIKLAMA</label>
-        <input type="text" id="aciklama" placeholder="Varsa açıklama veya seri no giriniz..." autocomplete="off" />
+        <input type="text" id="aciklama" placeholder="VARSA AÇIKLAMA VEYA SERİ NO GİRİNİZ..." autocomplete="off" oninput="forceUpperInput(this)" />
       </div>
     </div>
 
     <div class="transfer-hint" id="transferHint"></div>
 
     <div class="btn-bar">
-      <button type="button" class="btn btn-add" id="btnAdd" onclick="saveRecord('add')">+ Ekle / Kaydet</button>
-      <button type="button" class="btn btn-update" id="btnUpdate" onclick="saveRecord('update')">✔ Değişiklikleri Kaydet</button>
-      <button type="button" class="btn btn-cancel" id="btnCancel" onclick="resetForm()">İptal</button>
-      <button type="button" class="btn btn-refresh" onclick="loadData()">↻ Yenile</button>
+      <button type="button" class="btn btn-add" id="btnAdd" onclick="saveRecord('add')">+ EKLE / KAYDET</button>
+      <button type="button" class="btn btn-update" id="btnUpdate" onclick="saveRecord('update')">✔ DEĞİŞİKLİKLERİ KAYDET</button>
+      <button type="button" class="btn btn-cancel" id="btnCancel" onclick="resetForm()">İPTAL</button>
+      <button type="button" class="btn btn-refresh" onclick="loadData()">↻ YENİLE</button>
     </div>
   </div>
 
   <!-- FİLTRE VE LİSTE ALANI -->
   <div class="card" id="listSection">
     <div class="card-header">
-      <div class="card-title">Kayıtlı Malzeme ve Değişim Listesi (<span id="recordCount">0</span>)</div>
+      <div class="card-title">KAYITLI MALZEME VE DEĞİŞİM LİSTESİ (<span id="recordCount">0</span>)</div>
       <div class="export-btns">
-        <button type="button" class="btn btn-pdf" onclick="printPDF()">🖨 PDF Yazdır</button>
-        <button type="button" class="btn btn-excel" onclick="exportExcel()">📊 Excel İndir</button>
+        <button type="button" class="btn btn-pdf" onclick="printPDF()">🖨 PDF YAZDIR</button>
+        <button type="button" class="btn btn-excel" onclick="exportExcel()">📊 EXCEL İNDİR</button>
       </div>
     </div>
 
     <div class="filter-bar">
-      <input type="search" id="searchInput" name="malzeme_filtre_kutu" placeholder="🔍 Malzeme, açıklama, dolap ara..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="renderTable()" />
-      <select id="filterPlaka" onchange="renderTable()"><option value="">Tüm Plakalar</option></select>
-      <select id="filterDolap" onchange="renderTable()"><option value="">Tüm Dolaplar</option></select>
-      <select id="filterDurum" onchange="renderTable()"><option value="">Tüm Durumlar</option></select>
-      <select id="filterPersonel" onchange="renderTable()"><option value="">Tüm Personeller</option></select>
+      <input type="search" id="searchInput" name="malzeme_filtre_kutu" placeholder="🔍 MALZEME, AÇIKLAMA, DOLAP ARA..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="forceUpperInput(this); renderTable()" />
+      <select id="filterPlaka" onchange="renderTable()"><option value="">TÜM PLAKALAR</option></select>
+      <select id="filterDolap" onchange="renderTable()"><option value="">TÜM DOLAPLAR</option></select>
+      <select id="filterDurum" onchange="renderTable()"><option value="">TÜM DURUMLAR</option></select>
+      <select id="filterPersonel" onchange="renderTable()"><option value="">TÜM PERSONELLER</option></select>
     </div>
 
     <!-- MASAÜSTÜ TABLO -->
@@ -601,49 +602,49 @@
       <table id="dataTable">
         <thead>
           <tr>
-            <th class="no-print">İşlem</th>
-            <th>Tarih</th>
-            <th>Araç Plakası</th>
-            <th>Dolap</th>
-            <th>Malzeme Adı</th>
-            <th>Adet</th>
-            <th>Durum</th>
-            <th>Ekleyen Personel</th>
-            <th>Değişim Plakası</th>
-            <th>Değişim Tarihi</th>
-            <th>Değişen Personel</th>
-            <th>Açıklama</th>
+            <th class="no-print">İŞLEM</th>
+            <th>TARİH</th>
+            <th>ARAÇ PLAKASI</th>
+            <th>DOLAP</th>
+            <th>MALZEME ADI</th>
+            <th>ADET</th>
+            <th>DURUM</th>
+            <th>EKLEYEN PERSONEL</th>
+            <th>DEĞİŞİM PLAKASI</th>
+            <th>DEĞİŞİM TARİHİ</th>
+            <th>DEĞİŞEN PERSONEL</th>
+            <th>AÇIKLAMA</th>
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="12" style="text-align:center;">Veriler yükleniyor...</td></tr>
+          <tr><td colspan="12" style="text-align:center;">VERİLER YÜKLENİYOR...</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- MOBİL UYGULAMA KART LİSTESİ -->
     <div class="mobile-list" id="mobileList">
-      <div style="text-align:center; padding:16px; color:#64748b;">Veriler yükleniyor...</div>
+      <div style="text-align:center; padding:16px; color:#64748b;">VERİLER YÜKLENİYOR...</div>
     </div>
   </div>
 </div>
 
 <!-- MOBİL ALT HIZLI BAR -->
-<nav class="bottom-nav" aria-label="Hızlı Erişim">
-  <button type="button" class="primary-nav" onclick="scrollToEl('formSection')">+ Yeni Kayıt</button>
-  <button type="button" onclick="scrollToEl('listSection')">📋 Kayıtlar</button>
-  <button type="button" onclick="loadData()">↻ Yenile</button>
+<nav class="bottom-nav" aria-label="HIZLI ERİŞİM">
+  <button type="button" class="primary-nav" onclick="scrollToEl('formSection')">+ YENİ KAYIT</button>
+  <button type="button" onclick="scrollToEl('listSection')">📋 KAYITLAR</button>
+  <button type="button" onclick="loadData()">↻ YENİLE</button>
 </nav>
 
 <!-- ŞİFRE DOĞRULAMA MODALI -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal-box">
-    <h3 id="pinModalTitle">İşlem Şifresi</h3>
-    <p>Düzenleme veya silme işlemi için 6 haneli şifreyi giriniz.</p>
+    <h3 id="pinModalTitle">İŞLEM ŞİFRESİ</h3>
+    <p>DÜZENLEME VEYA SİLME İŞLEMİ İÇİN 6 HANELİ ŞİFREYİ GİRİNİZ.</p>
     <input type="password" id="pinInput" inputmode="numeric" maxlength="10" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter') verifyPin()" />
     <div class="modal-actions">
-      <button type="button" class="btn btn-cancel" style="display:inline-block;" onclick="closePinModal()">İptal</button>
-      <button type="button" class="btn btn-update" style="display:inline-block;" onclick="verifyPin()">Onayla</button>
+      <button type="button" class="btn btn-cancel" style="display:inline-block;" onclick="closePinModal()">İPTAL</button>
+      <button type="button" class="btn btn-update" style="display:inline-block;" onclick="verifyPin()">ONAYLA</button>
     </div>
   </div>
 </div>
@@ -661,8 +662,24 @@
     plakalar: ["01BIC466","01YS955","01YS956","01AHB740","01DAA59","01AHU548","01AHY816","01AIS669","01DAA51"],
     dolaplar: ["KUPA İÇİ","SOL ÖN","SOL ORTA","SOL ALT","SOL ARKA","POMPA","SAĞ ARKA","SAĞ ALT","SAĞ ORTA","SAĞ ÖN","ARAÇ ÜSTÜ"],
     durumlar: ["VAR","YOK","YENİ EKİPMAN","DEĞİŞİM","DEFORME"],
-    personeller: ["Murat ORTAÇ","Oğuzhan Karapınar","Muhammet GÜL","Mehmet AŞICI","Berkay KESKİN","Can BUZDAĞ","Ferhat DOĞAN","Veysi GÜLSÜN","Ramazan BAYTEKİN","Fatih BAYRAM (AMİR)"]
+    personeller: ["MURAT ORTAÇ","OĞUZHAN KARAPINAR","MUHAMMET GÜL","MEHMET AŞICI","BERKAY KESKİN","CAN BUZDAĞ","FERHAT DOĞAN","VEYSİ GÜLSÜN","RAMAZAN BAYTEKİN","FATİH BAYRAM (AMİR)"]
   };
+
+  function toUpperTR(val) {
+    return String(val ?? "").toLocaleUpperCase("tr");
+  }
+
+  function forceUpperInput(el) {
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    const upper = toUpperTR(el.value);
+    if (el.value !== upper) {
+      el.value = upper;
+      if (typeof start === "number" && typeof end === "number") {
+        el.setSelectionRange(start, end);
+      }
+    }
+  }
 
   function clearSearchBox() {
     const searchEl = document.getElementById("searchInput");
@@ -672,8 +689,8 @@
   function attachManifest() {
     try {
       const manifest = {
-        name: "İtfaiye Araç Malzeme Takip",
-        short_name: "İtfaiye Malzeme",
+        name: "İTFAİYE ARAÇ MALZEME TAKİP",
+        short_name: "İTFAİYE MALZEME",
         start_url: ".",
         display: "standalone",
         background_color: "#eef2f6",
@@ -743,8 +760,8 @@
     const hint = document.getElementById("transferHint");
     const adetLabel = document.getElementById("adetLabel");
     const isEditing = Boolean(document.getElementById("editRowIndex").value);
-    const srcPlate = document.getElementById("aracPlakasi").value;
-    const dstPlate = document.getElementById("degisimPlakasi").value;
+    const srcPlate = toUpperTR(document.getElementById("aracPlakasi").value);
+    const dstPlate = toUpperTR(document.getElementById("degisimPlakasi").value);
     const qty = Number(document.getElementById("adet").value) || 0;
     const origQty = Number(document.getElementById("originalQty").value) || 0;
 
@@ -752,7 +769,7 @@
       adetLabel.textContent = "DEĞİŞİM / AKTARILACAK ADET";
       const remaining = Math.max(0, origQty - qty);
       hint.style.display = "block";
-      hint.textContent = `Aktarım Önizleme: ${srcPlate} (mevcut ${origQty}) → ${qty} adet ${dstPlate} plakasına aktarılacak, ${srcPlate} üzerinde ${remaining} adet kalacak.`;
+      hint.textContent = toUpperTR(`AKTARIM ÖNİZLEME: ${srcPlate} (MEVCUT ${origQty}) → ${qty} ADET ${dstPlate} PLAKASINA AKTARILACAK, ${srcPlate} ÜZERİNDE ${remaining} ADET KALACAK.`);
     } else {
       adetLabel.textContent = "ADET";
       hint.style.display = "none";
@@ -761,89 +778,108 @@
   }
 
   function populateDropdowns() {
-    fillSelect("aracPlakasi", definitions.plakalar, "Seçiniz...");
-    fillSelect("degisimPlakasi", definitions.plakalar, "Yok / Seçiniz...");
-    fillSelect("dolap", definitions.dolaplar, "Seçiniz...");
-    fillSelect("durum", definitions.durumlar, "Seçiniz...");
-    fillSelect("ekleyenPersonel", definitions.personeller, "Seçiniz...");
-    fillSelect("degisenPersonel", definitions.personeller, "Yok / Seçiniz...");
+    fillSelect("aracPlakasi", definitions.plakalar, "SEÇİNİZ...");
+    fillSelect("degisimPlakasi", definitions.plakalar, "YOK / SEÇİNİZ...");
+    fillSelect("dolap", definitions.dolaplar, "SEÇİNİZ...");
+    fillSelect("durum", definitions.durumlar, "SEÇİNİZ...");
+    fillSelect("ekleyenPersonel", definitions.personeller, "SEÇİNİZ...");
+    fillSelect("degisenPersonel", definitions.personeller, "YOK / SEÇİNİZ...");
 
-    fillSelect("filterPlaka", definitions.plakalar, "Tüm Plakalar");
-    fillSelect("filterDolap", definitions.dolaplar, "Tüm Dolaplar");
-    fillSelect("filterDurum", definitions.durumlar, "Tüm Durumlar");
-    fillSelect("filterPersonel", definitions.personeller, "Tüm Personeller");
+    fillSelect("filterPlaka", definitions.plakalar, "TÜM PLAKALAR");
+    fillSelect("filterDolap", definitions.dolaplar, "TÜM DOLAPLAR");
+    fillSelect("filterDurum", definitions.durumlar, "TÜM DURUMLAR");
+    fillSelect("filterPersonel", definitions.personeller, "TÜM PERSONELLER");
   }
 
   function fillSelect(id, items, defaultText) {
     const sel = document.getElementById(id);
-    const currentVal = sel.value;
-    sel.innerHTML = `<option value="">${defaultText}</option>`;
-    items.forEach(item => {
+    const currentVal = toUpperTR(sel.value);
+    const upperItems = items.map(i => toUpperTR(i));
+    sel.innerHTML = `<option value="">${toUpperTR(defaultText)}</option>`;
+    upperItems.forEach(item => {
       const opt = document.createElement("option");
       opt.value = item;
       opt.textContent = item;
       sel.appendChild(opt);
     });
-    if (currentVal && items.includes(currentVal)) sel.value = currentVal;
+    if (currentVal && upperItems.includes(currentVal)) sel.value = currentVal;
   }
 
   function setStatus(text, isError = false) {
     const el = document.getElementById("syncStatus");
-    el.textContent = text;
+    el.textContent = toUpperTR(text);
     el.style.background = isError ? "#b91c1c" : "rgba(255, 255, 255, 0.16)";
   }
 
   async function loadData() {
-    setStatus("Senkronize ediliyor...");
+    setStatus("SENKRONİZE EDİLİYOR...");
     try {
       const res = await fetch(`${SCRIPT_URL}?action=getAll`);
       const json = await res.json();
       if (json.status === "success") {
-        allRecords = json.records || [];
-        if (json.definitions && json.definitions.plakalar.length > 0) {
-          definitions = json.definitions;
+        allRecords = (json.records || []).map(r => ({
+          ...r,
+          tarih: toUpperTR(r.tarih),
+          aracPlakasi: toUpperTR(r.aracPlakasi),
+          dolap: toUpperTR(r.dolap),
+          malzemeAdi: toUpperTR(r.malzemeAdi),
+          adet: toUpperTR(r.adet),
+          durum: toUpperTR(r.durum),
+          ekleyenPersonel: toUpperTR(r.ekleyenPersonel),
+          degisimPlakasi: toUpperTR(r.degisimPlakasi),
+          degisimTarihi: toUpperTR(r.degisimTarihi),
+          aciklama: toUpperTR(r.aciklama),
+          degisenPersonel: toUpperTR(r.degisenPersonel)
+        }));
+        if (json.definitions && json.definitions.plakalar && json.definitions.plakalar.length > 0) {
+          definitions = {
+            plakalar: json.definitions.plakalar.map(toUpperTR),
+            dolaplar: (json.definitions.dolaplar || []).map(toUpperTR),
+            durumlar: (json.definitions.durumlar || []).map(toUpperTR),
+            personeller: (json.definitions.personeller || []).map(toUpperTR)
+          };
           populateDropdowns();
         }
         renderTable();
-        setStatus("Senkronize Edildi ✔");
+        setStatus("SENKRONİZE EDİLDİ ✔");
       } else {
-        setStatus("Hata: " + json.message, true);
+        setStatus("HATA: " + toUpperTR(json.message), true);
       }
     } catch (err) {
-      setStatus("Bağlantı Hatası", true);
+      setStatus("BAĞLANTI HATASI", true);
       console.error(err);
     }
   }
 
   async function saveRecord(action) {
-    const malzeme = document.getElementById("malzemeAdi").value.trim();
-    const plaka = document.getElementById("aracPlakasi").value;
-    const degisimPlakasi = document.getElementById("degisimPlakasi").value;
+    const malzeme = toUpperTR(document.getElementById("malzemeAdi").value.trim());
+    const plaka = toUpperTR(document.getElementById("aracPlakasi").value);
+    const degisimPlakasi = toUpperTR(document.getElementById("degisimPlakasi").value);
     const isEditing = action === "update";
     const applyTransferQty = Boolean(isEditing && degisimPlakasi && degisimPlakasi !== plaka);
 
     if (!plaka || !malzeme) {
-      alert("Lütfen en az Araç Plakası ve Malzeme Adı alanlarını doldurunuz.");
+      alert("LÜTFEN EN AZ ARAÇ PLAKASI VE MALZEME ADI ALANLARINI DOLDURUNUZ.");
       return;
     }
 
     const payload = {
       rowIndex: document.getElementById("editRowIndex").value,
       applyTransferQty: applyTransferQty,
-      tarih: toTRDate(document.getElementById("tarih").value),
+      tarih: toUpperTR(toTRDate(document.getElementById("tarih").value)),
       aracPlakasi: plaka,
-      dolap: document.getElementById("dolap").value,
+      dolap: toUpperTR(document.getElementById("dolap").value),
       malzemeAdi: malzeme,
       adet: document.getElementById("adet").value,
-      durum: document.getElementById("durum").value,
-      ekleyenPersonel: document.getElementById("ekleyenPersonel").value,
+      durum: toUpperTR(document.getElementById("durum").value),
+      ekleyenPersonel: toUpperTR(document.getElementById("ekleyenPersonel").value),
       degisimPlakasi: degisimPlakasi,
-      degisimTarihi: toTRDate(document.getElementById("degisimTarihi").value),
-      aciklama: document.getElementById("aciklama").value.trim(),
-      degisenPersonel: document.getElementById("degisenPersonel").value
+      degisimTarihi: toUpperTR(toTRDate(document.getElementById("degisimTarihi").value)),
+      aciklama: toUpperTR(document.getElementById("aciklama").value.trim()),
+      degisenPersonel: toUpperTR(document.getElementById("degisenPersonel").value)
     };
 
-    setStatus("Kaydediliyor...");
+    setStatus("KAYDEDİLİYOR...");
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -851,24 +887,37 @@
       });
       const json = await res.json();
       if (json.status === "success") {
-        allRecords = json.records || [];
+        allRecords = (json.records || []).map(r => ({
+          ...r,
+          tarih: toUpperTR(r.tarih),
+          aracPlakasi: toUpperTR(r.aracPlakasi),
+          dolap: toUpperTR(r.dolap),
+          malzemeAdi: toUpperTR(r.malzemeAdi),
+          adet: toUpperTR(r.adet),
+          durum: toUpperTR(r.durum),
+          ekleyenPersonel: toUpperTR(r.ekleyenPersonel),
+          degisimPlakasi: toUpperTR(r.degisimPlakasi),
+          degisimTarihi: toUpperTR(r.degisimTarihi),
+          aciklama: toUpperTR(r.aciklama),
+          degisenPersonel: toUpperTR(r.degisenPersonel)
+        }));
         resetForm();
         renderTable();
-        setStatus(json.message + " ✔");
+        setStatus(toUpperTR(json.message) + " ✔");
       } else {
-        alert("Hata: " + json.message);
-        setStatus("Kayıt Hatası", true);
+        alert("HATA: " + toUpperTR(json.message));
+        setStatus("KAYIT HATASI", true);
       }
     } catch (err) {
-      alert("Sunucu hatası oluştu.");
-      setStatus("Bağlantı Hatası", true);
+      alert("SUNUCU HATASI OLUŞTU.");
+      setStatus("BAĞLANTI HATASI", true);
     }
   }
 
   function requestPin(actionType, rowIndex) {
     pendingAction = actionType;
     pendingRowIndex = rowIndex;
-    document.getElementById("pinModalTitle").textContent = actionType === "edit" ? "Düzenleme Şifresi" : "Silme Şifresi";
+    document.getElementById("pinModalTitle").textContent = actionType === "edit" ? "DÜZENLEME ŞİFRESİ" : "SİLME ŞİFRESİ";
     const input = document.getElementById("pinInput");
     input.value = "";
     document.getElementById("pinModal").style.display = "flex";
@@ -884,7 +933,7 @@
   function verifyPin() {
     const val = document.getElementById("pinInput").value.trim();
     if (val !== ACTION_PIN) {
-      alert("Hatalı şifre!");
+      alert("HATALI ŞİFRE!");
       document.getElementById("pinInput").value = "";
       document.getElementById("pinInput").focus();
       return;
@@ -907,18 +956,18 @@
     document.getElementById("editRowIndex").value = rec.rowIndex;
     document.getElementById("originalQty").value = currentQty;
     document.getElementById("tarih").value = toISODate(rec.tarih);
-    document.getElementById("aracPlakasi").value = rec.aracPlakasi;
-    document.getElementById("dolap").value = rec.dolap;
-    document.getElementById("malzemeAdi").value = rec.malzemeAdi;
+    document.getElementById("aracPlakasi").value = toUpperTR(rec.aracPlakasi);
+    document.getElementById("dolap").value = toUpperTR(rec.dolap);
+    document.getElementById("malzemeAdi").value = toUpperTR(rec.malzemeAdi);
     document.getElementById("adet").value = currentQty;
-    document.getElementById("durum").value = rec.durum;
-    document.getElementById("ekleyenPersonel").value = rec.ekleyenPersonel;
-    document.getElementById("degisimPlakasi").value = rec.degisimPlakasi;
+    document.getElementById("durum").value = toUpperTR(rec.durum);
+    document.getElementById("ekleyenPersonel").value = toUpperTR(rec.ekleyenPersonel);
+    document.getElementById("degisimPlakasi").value = toUpperTR(rec.degisimPlakasi);
     document.getElementById("degisimTarihi").value = toISODate(rec.degisimTarihi);
-    document.getElementById("aciklama").value = rec.aciklama;
-    document.getElementById("degisenPersonel").value = rec.degisenPersonel;
+    document.getElementById("aciklama").value = toUpperTR(rec.aciklama);
+    document.getElementById("degisenPersonel").value = toUpperTR(rec.degisenPersonel);
 
-    document.getElementById("formTitle").textContent = `Kayıt Düzenleniyor (Satır #${rec.rowIndex})`;
+    document.getElementById("formTitle").textContent = `KAYIT DÜZENLENİYOR (SATIR #${rec.rowIndex})`;
     document.getElementById("btnAdd").style.display = "none";
     document.getElementById("btnUpdate").style.display = "inline-flex";
     document.getElementById("btnCancel").style.display = "inline-flex";
@@ -927,9 +976,9 @@
   }
 
   async function deleteRecord(rowIndex) {
-    if (!confirm("Bu kaydı Google Sheet'ten kalıcı olarak silmek istediğinize emin misiniz?")) return;
+    if (!confirm("BU KAYDI GOOGLE SHEET'TEN KALICI OLARAK SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ?")) return;
 
-    setStatus("Siliniyor...");
+    setStatus("SİLİNİYOR...");
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -937,14 +986,27 @@
       });
       const json = await res.json();
       if (json.status === "success") {
-        allRecords = json.records || [];
+        allRecords = (json.records || []).map(r => ({
+          ...r,
+          tarih: toUpperTR(r.tarih),
+          aracPlakasi: toUpperTR(r.aracPlakasi),
+          dolap: toUpperTR(r.dolap),
+          malzemeAdi: toUpperTR(r.malzemeAdi),
+          adet: toUpperTR(r.adet),
+          durum: toUpperTR(r.durum),
+          ekleyenPersonel: toUpperTR(r.ekleyenPersonel),
+          degisimPlakasi: toUpperTR(r.degisimPlakasi),
+          degisimTarihi: toUpperTR(r.degisimTarihi),
+          aciklama: toUpperTR(r.aciklama),
+          degisenPersonel: toUpperTR(r.degisenPersonel)
+        }));
         renderTable();
-        setStatus("Kayıt Silindi ✔");
+        setStatus("KAYIT SİLİNDİ ✔");
       } else {
-        alert("Silme hatası: " + json.message);
+        alert("SİLME HATASI: " + toUpperTR(json.message));
       }
     } catch (err) {
-      alert("Bağlantı hatası.");
+      alert("BAĞLANTI HATASI.");
     }
   }
 
@@ -962,7 +1024,7 @@
     document.getElementById("aciklama").value = "";
     document.getElementById("degisenPersonel").value = "";
 
-    document.getElementById("formTitle").textContent = "Yeni Malzeme / Değişim Kaydı";
+    document.getElementById("formTitle").textContent = "YENİ MALZEME / DEĞİŞİM KAYDI";
     document.getElementById("btnAdd").style.display = "inline-flex";
     document.getElementById("btnUpdate").style.display = "none";
     document.getElementById("btnCancel").style.display = "none";
@@ -970,7 +1032,7 @@
   }
 
   function getBadgeClass(durum) {
-    const d = (durum || "").toUpperCase();
+    const d = toUpperTR(durum);
     if (d === "VAR") return "badge-var";
     if (d === "YOK") return "badge-yok";
     if (d === "DEFORME") return "badge-deforme";
@@ -979,22 +1041,22 @@
   }
 
   function renderTable() {
-    const q = document.getElementById("searchInput").value.toLowerCase();
-    const fPlaka = document.getElementById("filterPlaka").value;
-    const fDolap = document.getElementById("filterDolap").value;
-    const fDurum = document.getElementById("filterDurum").value;
-    const fPers = document.getElementById("filterPersonel").value;
+    const q = toUpperTR(document.getElementById("searchInput").value);
+    const fPlaka = toUpperTR(document.getElementById("filterPlaka").value);
+    const fDolap = toUpperTR(document.getElementById("filterDolap").value);
+    const fDurum = toUpperTR(document.getElementById("filterDurum").value);
+    const fPers = toUpperTR(document.getElementById("filterPersonel").value);
 
     filteredRecords = allRecords.filter(r => {
       const matchSearch = !q ||
-        (r.malzemeAdi || "").toLowerCase().includes(q) ||
-        (r.aciklama || "").toLowerCase().includes(q) ||
-        (r.dolap || "").toLowerCase().includes(q) ||
-        (r.aracPlakasi || "").toLowerCase().includes(q);
-      const matchPlaka = !fPlaka || r.aracPlakasi === fPlaka || r.degisimPlakasi === fPlaka;
-      const matchDolap = !fDolap || r.dolap === fDolap;
-      const matchDurum = !fDurum || r.durum === fDurum;
-      const matchPers = !fPers || r.ekleyenPersonel === fPers || r.degisenPersonel === fPers;
+        toUpperTR(r.malzemeAdi).includes(q) ||
+        toUpperTR(r.aciklama).includes(q) ||
+        toUpperTR(r.dolap).includes(q) ||
+        toUpperTR(r.aracPlakasi).includes(q);
+      const matchPlaka = !fPlaka || toUpperTR(r.aracPlakasi) === fPlaka || toUpperTR(r.degisimPlakasi) === fPlaka;
+      const matchDolap = !fDolap || toUpperTR(r.dolap) === fDolap;
+      const matchDurum = !fDurum || toUpperTR(r.durum) === fDurum;
+      const matchPers = !fPers || toUpperTR(r.ekleyenPersonel) === fPers || toUpperTR(r.degisenPersonel) === fPers;
       return matchSearch && matchPlaka && matchDolap && matchDurum && matchPers;
     });
 
@@ -1003,8 +1065,8 @@
     const mobileList = document.getElementById("mobileList");
 
     if (filteredRecords.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:16px;">Kayıt bulunamadı.</td></tr>`;
-      mobileList.innerHTML = `<div style="text-align:center; padding:16px; color:#64748b;">Kayıt bulunamadı.</div>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:16px;">KAYIT BULUNAMADI.</td></tr>`;
+      mobileList.innerHTML = `<div style="text-align:center; padding:16px; color:#64748b;">KAYIT BULUNAMADI.</div>`;
       return;
     }
 
@@ -1012,21 +1074,21 @@
       <tr>
         <td class="no-print">
           <div class="action-btns">
-            <button class="btn-sm btn-edit" onclick="requestPin('edit', ${r.rowIndex})">Düzenle</button>
-            <button class="btn-sm btn-del" onclick="requestPin('delete', ${r.rowIndex})">Sil</button>
+            <button class="btn-sm btn-edit" onclick="requestPin('edit', ${r.rowIndex})">DÜZENLE</button>
+            <button class="btn-sm btn-del" onclick="requestPin('delete', ${r.rowIndex})">SİL</button>
           </div>
         </td>
-        <td>${r.tarih}</td>
-        <td><strong>${r.aracPlakasi}</strong></td>
-        <td>${r.dolap}</td>
-        <td>${r.malzemeAdi}</td>
-        <td><strong>${r.adet}</strong></td>
-        <td><span class="badge ${getBadgeClass(r.durum)}">${r.durum}</span></td>
-        <td>${r.ekleyenPersonel}</td>
-        <td>${r.degisimPlakasi}</td>
-        <td>${r.degisimTarihi}</td>
-        <td>${r.degisenPersonel}</td>
-        <td>${r.aciklama}</td>
+        <td>${escapeHtml(toUpperTR(r.tarih))}</td>
+        <td><strong>${escapeHtml(toUpperTR(r.aracPlakasi))}</strong></td>
+        <td>${escapeHtml(toUpperTR(r.dolap))}</td>
+        <td>${escapeHtml(toUpperTR(r.malzemeAdi))}</td>
+        <td><strong>${escapeHtml(toUpperTR(r.adet))}</strong></td>
+        <td><span class="badge ${getBadgeClass(r.durum)}">${escapeHtml(toUpperTR(r.durum))}</span></td>
+        <td>${escapeHtml(toUpperTR(r.ekleyenPersonel))}</td>
+        <td>${escapeHtml(toUpperTR(r.degisimPlakasi))}</td>
+        <td>${escapeHtml(toUpperTR(r.degisimTarihi))}</td>
+        <td>${escapeHtml(toUpperTR(r.degisenPersonel))}</td>
+        <td>${escapeHtml(toUpperTR(r.aciklama))}</td>
       </tr>
     `).join("");
 
@@ -1034,22 +1096,22 @@
       <div class="m-card">
         <div class="m-card-top">
           <div>
-            <div class="m-plate">${escapeHtml(r.aracPlakasi || "-")} · ${escapeHtml(r.dolap || "-")}</div>
-            <div class="m-sub">${escapeHtml(r.tarih || "-")} · Adet: <b>${escapeHtml(r.adet || "1")}</b></div>
+            <div class="m-plate">${escapeHtml(toUpperTR(r.aracPlakasi || "-"))} · ${escapeHtml(toUpperTR(r.dolap || "-"))}</div>
+            <div class="m-sub">${escapeHtml(toUpperTR(r.tarih || "-"))} · ADET: <b>${escapeHtml(toUpperTR(r.adet || "1"))}</b></div>
           </div>
-          <span class="badge ${getBadgeClass(r.durum)}">${escapeHtml(r.durum || "-")}</span>
+          <span class="badge ${getBadgeClass(r.durum)}">${escapeHtml(toUpperTR(r.durum || "-"))}</span>
         </div>
-        <div class="m-item">${escapeHtml(r.malzemeAdi || "-")}</div>
+        <div class="m-item">${escapeHtml(toUpperTR(r.malzemeAdi || "-"))}</div>
         <div class="m-meta">
-          <span><b>Ekleyen:</b> ${escapeHtml(r.ekleyenPersonel || "-")}</span>
-          <span><b>Değişen:</b> ${escapeHtml(r.degisenPersonel || "-")}</span>
-          <span><b>Değ. Plaka:</b> ${escapeHtml(r.degisimPlakasi || "-")}</span>
-          <span><b>Değ. Tarih:</b> ${escapeHtml(r.degisimTarihi || "-")}</span>
+          <span><b>EKLEYEN:</b> ${escapeHtml(toUpperTR(r.ekleyenPersonel || "-"))}</span>
+          <span><b>DEĞİŞEN:</b> ${escapeHtml(toUpperTR(r.degisenPersonel || "-"))}</span>
+          <span><b>DEĞ. PLAKA:</b> ${escapeHtml(toUpperTR(r.degisimPlakasi || "-"))}</span>
+          <span><b>DEĞ. TARİH:</b> ${escapeHtml(toUpperTR(r.degisimTarihi || "-"))}</span>
         </div>
-        ${r.aciklama ? `<div class="m-note"><b>Açıklama:</b> ${escapeHtml(r.aciklama)}</div>` : ""}
+        ${r.aciklama ? `<div class="m-note"><b>AÇIKLAMA:</b> ${escapeHtml(toUpperTR(r.aciklama))}</div>` : ""}
         <div class="m-actions">
-          <button class="btn-sm btn-edit" onclick="requestPin('edit', ${r.rowIndex})">Düzenle</button>
-          <button class="btn-sm btn-del" onclick="requestPin('delete', ${r.rowIndex})">Sil</button>
+          <button class="btn-sm btn-edit" onclick="requestPin('edit', ${r.rowIndex})">DÜZENLE</button>
+          <button class="btn-sm btn-del" onclick="requestPin('delete', ${r.rowIndex})">SİL</button>
         </div>
       </div>
     `).join("");
@@ -1061,7 +1123,7 @@
 
   function exportExcel() {
     if (!filteredRecords || filteredRecords.length === 0) {
-      alert("İndirilecek kayıt bulunamadı.");
+      alert("İNDİRİLECEK KAYIT BULUNAMADI.");
       return;
     }
 
@@ -1075,9 +1137,9 @@
 
     filteredRecords.forEach(r => {
       const cells = [
-        r.tarih, r.aracPlakasi, r.dolap, r.malzemeAdi, r.adet,
-        r.durum, r.ekleyenPersonel, r.degisimPlakasi, r.degisimTarihi,
-        r.degisenPersonel, r.aciklama
+        toUpperTR(r.tarih), toUpperTR(r.aracPlakasi), toUpperTR(r.dolap), toUpperTR(r.malzemeAdi), toUpperTR(r.adet),
+        toUpperTR(r.durum), toUpperTR(r.ekleyenPersonel), toUpperTR(r.degisimPlakasi), toUpperTR(r.degisimTarihi),
+        toUpperTR(r.degisenPersonel), toUpperTR(r.aciklama)
       ];
       rowsHtml += "<tr>" + cells.map(c => `<td style="border:1px solid #ccc;">${escapeHtml(c || "")}</td>`).join("") + "</tr>";
     });
@@ -1094,7 +1156,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `Itfaiye_Malzeme_Takip_${getTodayISO()}.xls`;
+    link.download = `İTFAİYE_MALZEME_TAKİP_${getTodayISO()}.XLS`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
