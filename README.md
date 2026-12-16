@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -133,6 +132,33 @@
     .btn-excel { background: #1d6f42; }
     .btn-excel:hover { background: #145331; }
 
+    /* Hızlı Tanım / Personel Ekleme */
+    .def-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .def-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .def-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .def-grid select, .def-grid input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #fff;
+      min-height: 38px;
+    }
+
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -166,7 +192,6 @@
     .btn-edit { background: var(--info); }
     .btn-del { background: var(--danger); }
 
-    /* Şifre Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -202,6 +227,7 @@
     @media (max-width: 650px) {
       body { padding: 8px; }
       .form-group.span-2 { grid-column: span 1; }
+      .def-grid { grid-template-columns: 1fr; }
       .btn-refresh { margin-left: 0; width: 100%; }
       .export-btns { width: 100%; }
       .export-btns .btn { flex: 1; }
@@ -247,7 +273,7 @@
 
       <div class="form-group">
         <label>MALZEME ADI</label>
-        <input type="text" id="malzemeAdi" placeholder="Örn: Tahliye Hortumu 75mm" />
+        <input type="text" id="malzemeAdi" placeholder="Örn: Tahliye Hortumu 75mm" autocomplete="off" />
       </div>
 
       <div class="form-group">
@@ -286,7 +312,7 @@
 
       <div class="form-group span-2">
         <label>AÇIKLAMA</label>
-        <input type="text" id="aciklama" placeholder="Varsa açıklama veya seri no giriniz..." />
+        <input type="text" id="aciklama" placeholder="Varsa açıklama veya seri no giriniz..." autocomplete="off" />
       </div>
     </div>
 
@@ -295,6 +321,21 @@
       <button type="button" class="btn btn-update" id="btnUpdate" onclick="saveRecord('update')">✔ Değişiklikleri Kaydet</button>
       <button type="button" class="btn btn-cancel" id="btnCancel" onclick="resetForm()">İptal</button>
       <button type="button" class="btn btn-refresh" onclick="loadData()">↻ Yenile</button>
+    </div>
+
+    <!-- YENİ PERSONEL / TANIM EKLEME -->
+    <div class="def-box">
+      <div class="def-title">Yeni Personel / Tanım Ekle (Google Sheet "Tanimlar" Sayfasına Kaydeder)</div>
+      <div class="def-grid">
+        <select id="newDefCategory">
+          <option value="PERSONEL">PERSONEL</option>
+          <option value="ARAÇ PLAKASI">ARAÇ PLAKASI</option>
+          <option value="DOLAP">DOLAP</option>
+          <option value="DURUM">DURUM</option>
+        </select>
+        <input type="text" id="newDefValue" placeholder="Örn: Ahmet YILMAZ" autocomplete="off" onkeydown="if(event.key==='Enter') addDefinitionItem()" />
+        <button type="button" class="btn btn-add" onclick="addDefinitionItem()">+ Tanım Kaydet</button>
+      </div>
     </div>
   </div>
 
@@ -309,7 +350,7 @@
     </div>
 
     <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="🔍 Malzeme, açıklama, dolap ara..." oninput="renderTable()" />
+      <input type="search" id="searchInput" name="malzeme_filtre_kutu" placeholder="🔍 Malzeme, açıklama, dolap ara..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="renderTable()" />
       <select id="filterPlaka" onchange="renderTable()"><option value="">Tüm Plakalar</option></select>
       <select id="filterDolap" onchange="renderTable()"><option value="">Tüm Dolaplar</option></select>
       <select id="filterDurum" onchange="renderTable()"><option value="">Tüm Durumlar</option></select>
@@ -347,7 +388,7 @@
   <div class="modal-box">
     <h3 id="pinModalTitle">İşlem Şifresi</h3>
     <p>Düzenleme veya silme işlemi için 6 haneli şifreyi giriniz.</p>
-    <input type="password" id="pinInput" inputmode="numeric" maxlength="10" placeholder="••••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="10" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter') verifyPin()" />
     <div class="modal-actions">
       <button type="button" class="btn btn-cancel" style="display:inline-block;" onclick="closePinModal()">İptal</button>
       <button type="button" class="btn btn-update" style="display:inline-block;" onclick="verifyPin()">Onayla</button>
@@ -371,7 +412,16 @@
     personeller: ["Murat ORTAÇ","Oğuzhan Karapınar","Muhammet GÜL","Mehmet AŞICI","Berkay KESKİN","Can BUZDAĞ","Ferhat DOĞAN","Veysi GÜLSÜN","Ramazan BAYTEKİN","Fatih BAYRAM (AMİR)"]
   };
 
+  function clearSearchBox() {
+    const searchEl = document.getElementById("searchInput");
+    if (searchEl) searchEl.value = "";
+  }
+
+  window.addEventListener("DOMContentLoaded", clearSearchBox);
+  window.addEventListener("pageshow", clearSearchBox);
+
   window.onload = () => {
+    clearSearchBox();
     setDefaultDates();
     populateDropdowns();
     loadData();
@@ -434,7 +484,7 @@
       opt.textContent = item;
       sel.appendChild(opt);
     });
-    if (currentVal) sel.value = currentVal;
+    if (currentVal && items.includes(currentVal)) sel.value = currentVal;
   }
 
   function setStatus(text, isError = false) {
@@ -462,6 +512,49 @@
     } catch (err) {
       setStatus("Bağlantı Hatası", true);
       console.error(err);
+    }
+  }
+
+  async function addDefinitionItem() {
+    const category = document.getElementById("newDefCategory").value;
+    const input = document.getElementById("newDefValue");
+    const value = input.value.trim();
+
+    if (!value) {
+      alert("Lütfen eklenecek ismi veya değeri yazınız.");
+      input.focus();
+      return;
+    }
+
+    setStatus("Tanım kaydediliyor...");
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "addDefinition",
+          data: { category, value }
+        })
+      });
+      const json = await res.json();
+      if (json.status === "success") {
+        if (json.definitions) {
+          definitions = json.definitions;
+        } else if (category === "PERSONEL" && !definitions.personeller.includes(value)) {
+          definitions.personeller.push(value);
+        }
+        populateDropdowns();
+        if (category === "PERSONEL") {
+          document.getElementById("ekleyenPersonel").value = value;
+        }
+        input.value = "";
+        setStatus("Yeni tanım eklendi ✔");
+      } else {
+        alert("Tanım eklenemedi: " + json.message);
+        setStatus("Tanım Hatası", true);
+      }
+    } catch (err) {
+      alert("Bağlantı hatası oluştu.");
+      setStatus("Bağlantı Hatası", true);
     }
   }
 
@@ -511,7 +604,6 @@
     }
   }
 
-  /* ŞİFRE KONTROLÜ */
   function requestPin(actionType, rowIndex) {
     pendingAction = actionType;
     pendingRowIndex = rowIndex;
@@ -671,12 +763,10 @@
     `).join("");
   }
 
-  /* PDF YAZDIRMA */
   function printPDF() {
     window.print();
   }
 
-  /* EXCEL (.xls) İNDİRME */
   function exportExcel() {
     if (!filteredRecords || filteredRecords.length === 0) {
       alert("İndirilecek kayıt bulunamadı.");
