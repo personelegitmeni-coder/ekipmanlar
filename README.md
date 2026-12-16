@@ -49,7 +49,6 @@
       margin: 0 auto;
     }
 
-    /* Uygulama Üst Bar */
     header {
       position: sticky;
       top: 0;
@@ -158,6 +157,17 @@
       box-shadow: 0 0 0 2px rgba(30, 41, 59, 0.1);
     }
 
+    .transfer-hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: none;
+    }
+
     .qty-control {
       display: flex;
       align-items: center;
@@ -218,36 +228,6 @@
     .btn-pdf { background: #b91c1c; }
     .btn-excel { background: #166534; }
 
-    /* Hızlı Tanım / Personel Ekleme */
-    .def-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .def-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 10px;
-    }
-    .def-grid {
-      display: grid;
-      grid-template-columns: 180px 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
-    .def-grid select, .def-grid input {
-      width: 100%;
-      min-width: 0;
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: #fff;
-      min-height: 40px;
-    }
-
-    /* Filtre Alanı */
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -265,7 +245,6 @@
       min-height: 40px;
     }
 
-    /* Masaüstü Tablo Görünümü */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -288,7 +267,6 @@
     }
     tr:hover { background: #f8fafc; }
 
-    /* Mobil Uygulama Kart Görünümü */
     .mobile-list {
       display: none;
       width: 100%;
@@ -392,7 +370,6 @@
     .btn-edit { background: var(--info); }
     .btn-del { background: var(--danger); }
 
-    /* Alt Uygulama Barı (Mobil) */
     .bottom-nav {
       display: none;
       position: fixed;
@@ -422,7 +399,6 @@
       color: #fff;
     }
 
-    /* Şifre Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -477,9 +453,6 @@
       .form-group.span-2 {
         grid-column: span 1;
       }
-      .def-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
       .filter-bar {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -532,6 +505,7 @@
       <div class="card-title" id="formTitle">Yeni Malzeme / Değişim Kaydı</div>
     </div>
     <input type="hidden" id="editRowIndex" value="" />
+    <input type="hidden" id="originalQty" value="0" />
 
     <div class="form-grid">
       <div class="form-group">
@@ -541,7 +515,7 @@
 
       <div class="form-group">
         <label>ARAÇ PLAKASI</label>
-        <select id="aracPlakasi"></select>
+        <select id="aracPlakasi" onchange="updateTransferHint()"></select>
       </div>
 
       <div class="form-group">
@@ -551,14 +525,14 @@
 
       <div class="form-group">
         <label>MALZEME ADI</label>
-        <input type="text" id="malzemeAdi" placeholder="Örn: Tahliye Hortumu 75mm" autocomplete="off" />
+        <input type="text" id="malzemeAdi" placeholder="Örn: Turbo Nozul" autocomplete="off" />
       </div>
 
       <div class="form-group">
-        <label>ADET</label>
+        <label id="adetLabel">ADET</label>
         <div class="qty-control">
           <button type="button" onclick="changeQty(-1)">−</button>
-          <input type="number" id="adet" value="1" min="0" />
+          <input type="number" id="adet" value="1" min="0" oninput="updateTransferHint()" />
           <button type="button" onclick="changeQty(1)">+</button>
         </div>
       </div>
@@ -575,7 +549,7 @@
 
       <div class="form-group">
         <label>DEĞİŞİM PLAKASI</label>
-        <select id="degisimPlakasi"></select>
+        <select id="degisimPlakasi" onchange="updateTransferHint()"></select>
       </div>
 
       <div class="form-group">
@@ -594,26 +568,13 @@
       </div>
     </div>
 
+    <div class="transfer-hint" id="transferHint"></div>
+
     <div class="btn-bar">
       <button type="button" class="btn btn-add" id="btnAdd" onclick="saveRecord('add')">+ Ekle / Kaydet</button>
       <button type="button" class="btn btn-update" id="btnUpdate" onclick="saveRecord('update')">✔ Değişiklikleri Kaydet</button>
       <button type="button" class="btn btn-cancel" id="btnCancel" onclick="resetForm()">İptal</button>
       <button type="button" class="btn btn-refresh" onclick="loadData()">↻ Yenile</button>
-    </div>
-
-    <!-- YENİ PERSONEL / TANIM EKLEME -->
-    <div class="def-box">
-      <div class="def-title">Yeni Personel / Tanım Ekle ("Tanimlar" Sayfasına Kaydeder)</div>
-      <div class="def-grid">
-        <select id="newDefCategory">
-          <option value="PERSONEL">PERSONEL</option>
-          <option value="ARAÇ PLAKASI">ARAÇ PLAKASI</option>
-          <option value="DOLAP">DOLAP</option>
-          <option value="DURUM">DURUM</option>
-        </select>
-        <input type="text" id="newDefValue" placeholder="Örn: Ahmet YILMAZ" autocomplete="off" onkeydown="if(event.key==='Enter') addDefinitionItem()" />
-        <button type="button" class="btn btn-add" onclick="addDefinitionItem()">+ Tanım Kaydet</button>
-      </div>
     </div>
   </div>
 
@@ -688,7 +649,7 @@
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9acecCaOXHKTdtnxBnX2tS70BH6sDwbxjuCzaioQ8DW5rI1BXtFcAfnZmDOc55Dt9/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAyGIRuniU7L1g7xB7ZZtvcD_ewPvL-aQUuTXAzSoZiH5qFh4uQ4ApwP7qJRBeltKO/exec";
   const ACTION_PIN = "394393";
 
   let allRecords = [];
@@ -775,6 +736,28 @@
     let val = parseInt(input.value) || 0;
     val = Math.max(0, val + delta);
     input.value = val;
+    updateTransferHint();
+  }
+
+  function updateTransferHint() {
+    const hint = document.getElementById("transferHint");
+    const adetLabel = document.getElementById("adetLabel");
+    const isEditing = Boolean(document.getElementById("editRowIndex").value);
+    const srcPlate = document.getElementById("aracPlakasi").value;
+    const dstPlate = document.getElementById("degisimPlakasi").value;
+    const qty = Number(document.getElementById("adet").value) || 0;
+    const origQty = Number(document.getElementById("originalQty").value) || 0;
+
+    if (isEditing && dstPlate && dstPlate !== srcPlate && qty > 0) {
+      adetLabel.textContent = "DEĞİŞİM / AKTARILACAK ADET";
+      const remaining = Math.max(0, origQty - qty);
+      hint.style.display = "block";
+      hint.textContent = `Aktarım Önizleme: ${srcPlate} (mevcut ${origQty}) → ${qty} adet ${dstPlate} plakasına aktarılacak, ${srcPlate} üzerinde ${remaining} adet kalacak.`;
+    } else {
+      adetLabel.textContent = "ADET";
+      hint.style.display = "none";
+      hint.textContent = "";
+    }
   }
 
   function populateDropdowns() {
@@ -832,52 +815,12 @@
     }
   }
 
-  async function addDefinitionItem() {
-    const category = document.getElementById("newDefCategory").value;
-    const input = document.getElementById("newDefValue");
-    const value = input.value.trim();
-
-    if (!value) {
-      alert("Lütfen eklenecek ismi veya değeri yazınız.");
-      input.focus();
-      return;
-    }
-
-    setStatus("Tanım kaydediliyor...");
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "addDefinition",
-          data: { category, value }
-        })
-      });
-      const json = await res.json();
-      if (json.status === "success") {
-        if (json.definitions) {
-          definitions = json.definitions;
-        } else if (category === "PERSONEL" && !definitions.personeller.includes(value)) {
-          definitions.personeller.push(value);
-        }
-        populateDropdowns();
-        if (category === "PERSONEL") {
-          document.getElementById("ekleyenPersonel").value = value;
-        }
-        input.value = "";
-        setStatus("Yeni tanım eklendi ✔");
-      } else {
-        alert("Tanım eklenemedi: " + json.message);
-        setStatus("Tanım Hatası", true);
-      }
-    } catch (err) {
-      alert("Bağlantı hatası oluştu.");
-      setStatus("Bağlantı Hatası", true);
-    }
-  }
-
   async function saveRecord(action) {
     const malzeme = document.getElementById("malzemeAdi").value.trim();
     const plaka = document.getElementById("aracPlakasi").value;
+    const degisimPlakasi = document.getElementById("degisimPlakasi").value;
+    const isEditing = action === "update";
+    const applyTransferQty = Boolean(isEditing && degisimPlakasi && degisimPlakasi !== plaka);
 
     if (!plaka || !malzeme) {
       alert("Lütfen en az Araç Plakası ve Malzeme Adı alanlarını doldurunuz.");
@@ -886,6 +829,7 @@
 
     const payload = {
       rowIndex: document.getElementById("editRowIndex").value,
+      applyTransferQty: applyTransferQty,
       tarih: toTRDate(document.getElementById("tarih").value),
       aracPlakasi: plaka,
       dolap: document.getElementById("dolap").value,
@@ -893,7 +837,7 @@
       adet: document.getElementById("adet").value,
       durum: document.getElementById("durum").value,
       ekleyenPersonel: document.getElementById("ekleyenPersonel").value,
-      degisimPlakasi: document.getElementById("degisimPlakasi").value,
+      degisimPlakasi: degisimPlakasi,
       degisimTarihi: toTRDate(document.getElementById("degisimTarihi").value),
       aciklama: document.getElementById("aciklama").value.trim(),
       degisenPersonel: document.getElementById("degisenPersonel").value
@@ -959,12 +903,14 @@
     const rec = allRecords.find(r => r.rowIndex === rowIndex);
     if (!rec) return;
 
+    const currentQty = Number(rec.adet) || 1;
     document.getElementById("editRowIndex").value = rec.rowIndex;
+    document.getElementById("originalQty").value = currentQty;
     document.getElementById("tarih").value = toISODate(rec.tarih);
     document.getElementById("aracPlakasi").value = rec.aracPlakasi;
     document.getElementById("dolap").value = rec.dolap;
     document.getElementById("malzemeAdi").value = rec.malzemeAdi;
-    document.getElementById("adet").value = rec.adet || 1;
+    document.getElementById("adet").value = currentQty;
     document.getElementById("durum").value = rec.durum;
     document.getElementById("ekleyenPersonel").value = rec.ekleyenPersonel;
     document.getElementById("degisimPlakasi").value = rec.degisimPlakasi;
@@ -976,6 +922,7 @@
     document.getElementById("btnAdd").style.display = "none";
     document.getElementById("btnUpdate").style.display = "inline-flex";
     document.getElementById("btnCancel").style.display = "inline-flex";
+    updateTransferHint();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1003,6 +950,7 @@
 
   function resetForm() {
     document.getElementById("editRowIndex").value = "";
+    document.getElementById("originalQty").value = "0";
     setDefaultDates();
     document.getElementById("aracPlakasi").value = "";
     document.getElementById("dolap").value = "";
@@ -1018,6 +966,7 @@
     document.getElementById("btnAdd").style.display = "inline-flex";
     document.getElementById("btnUpdate").style.display = "none";
     document.getElementById("btnCancel").style.display = "none";
+    updateTransferHint();
   }
 
   function getBadgeClass(durum) {
