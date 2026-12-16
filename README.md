@@ -1,8 +1,8 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#2c3e50" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="İtfaiye Malzeme" />
@@ -10,45 +10,80 @@
   <title>İtfaiye Araç Malzeme ve Değişim Takip</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #eef2f6;
       --card: #ffffff;
       --primary: #c0392b;
-      --secondary: #2c3e50;
+      --secondary: #1e293b;
       --border: #dce1e7;
-      --text: #222222;
-      --muted: #6c757d;
-      --success: #1e8449;
-      --warning: #d68910;
-      --danger: #c0392b;
-      --info: #2874a6;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --info: #1d4ed8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding: 12px; }
-    .container { max-width: 1350px; margin: 0 auto; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      padding: 12px 12px 84px 12px;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* Uygulama Üst Bar */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background: var(--secondary);
       color: #fff;
-      padding: 14px 18px;
-      border-radius: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
-    header h1 { font-size: 1.15rem; font-weight: 600; }
-    .sync-status { font-size: 0.82rem; background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 20px; }
+    header h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .sync-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .card-header {
       display: flex;
@@ -58,50 +93,80 @@
       gap: 10px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
-    .card-title { font-size: 1rem; font-weight: 600; color: var(--secondary); }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
 
-    .export-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .export-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
-    .form-group { display: flex; flex-direction: column; }
-    .form-group.span-2 { grid-column: span 2; }
-    .form-group label { font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #444; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .form-group.span-2 {
+      grid-column: span 2;
+    }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
     .form-group input, .form-group select {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.92rem;
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
       background: #fff;
-      min-height: 40px;
+      min-height: 42px;
     }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--secondary); }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(30, 41, 59, 0.1);
+    }
 
-    .qty-control { display: flex; align-items: center; }
-    .qty-control button {
-      width: 40px; height: 40px;
-      border: 1px solid var(--border);
-      background: #eef1f5;
-      font-size: 1.15rem;
-      font-weight: bold;
-      cursor: pointer;
+    .qty-control {
+      display: flex;
+      align-items: center;
     }
-    .qty-control button:first-child { border-radius: 6px 0 0 6px; }
-    .qty-control button:last-child { border-radius: 0 6px 6px 0; }
-    .qty-control button:hover { background: #dfe4ea; }
+    .qty-control button {
+      width: 44px;
+      height: 42px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .qty-control button:first-child { border-radius: 8px 0 0 8px; }
+    .qty-control button:last-child { border-radius: 0 8px 8px 0; }
+    .qty-control button:active { background: #e2e8f0; }
     .qty-control input {
       width: 100%;
       text-align: center;
       border-radius: 0;
       border-left: none;
       border-right: none;
-      height: 40px;
-      font-weight: 600;
+      height: 42px;
+      font-weight: 700;
     }
 
     .btn-bar {
@@ -111,36 +176,37 @@
       flex-wrap: wrap;
     }
     .btn {
-      padding: 9px 16px;
+      padding: 10px 16px;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
       transition: 0.15s;
-      min-height: 38px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-add { background: var(--success); }
-    .btn-add:hover { background: #186a3b; }
     .btn-update { background: var(--info); display: none; }
-    .btn-update:hover { background: #21618c; }
     .btn-cancel { background: var(--muted); display: none; }
     .btn-refresh { background: var(--secondary); margin-left: auto; }
-    .btn-pdf { background: #b03a2e; }
-    .btn-pdf:hover { background: #922b21; }
-    .btn-excel { background: #1d6f42; }
-    .btn-excel:hover { background: #145331; }
+    .btn-pdf { background: #b91c1c; }
+    .btn-excel { background: #166534; }
 
     /* Hızlı Tanım / Personel Ekleme */
     .def-box {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed #cbd5e1;
     }
     .def-title {
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--secondary);
       margin-bottom: 10px;
     }
@@ -151,14 +217,16 @@
       align-items: center;
     }
     .def-grid select, .def-grid input {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.88rem;
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
       background: #fff;
-      min-height: 38px;
+      min-height: 40px;
     }
 
+    /* Filtre Alanı */
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -166,36 +234,162 @@
       margin-bottom: 14px;
     }
     .filter-bar input, .filter-bar select {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.88rem;
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
       background: #fff;
-      min-height: 38px;
+      min-height: 40px;
     }
 
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #f1f3f5; color: var(--secondary); font-weight: 600; }
-    tr:hover { background: #f8f9fa; }
+    /* Masaüstü Tablo Görünümü */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--secondary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover { background: #f8fafc; }
 
-    .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 600; color: #fff; }
+    /* Mobil Uygulama Kart Görünümü (Varsayılan masaüstünde gizli) */
+    .mobile-list {
+      display: none;
+    }
+    .m-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .m-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .m-plate {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .m-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .m-item {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .m-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.8rem;
+      color: #334155;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .m-meta span b {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .m-note {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .m-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
     .badge-var { background: var(--success); }
     .badge-yok { background: var(--danger); }
     .badge-deforme { background: var(--warning); }
     .badge-degisim { background: var(--info); }
-    .badge-yeni { background: #6c3483; }
+    .badge-yeni { background: #6b21a8; }
 
     .action-btns { display: flex; gap: 6px; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; font-weight: 600; border: none; border-radius: 4px; cursor: pointer; color: #fff; }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #fff;
+    }
     .btn-edit { background: var(--info); }
     .btn-del { background: var(--danger); }
 
+    /* Alt Uygulama Barı (Mobil) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 120;
+      gap: 8px;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-nav button {
+      flex: 1;
+      padding: 9px 6px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: var(--secondary);
+    }
+    .bottom-nav button.primary-nav {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    /* Şifre Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -204,38 +398,83 @@
     }
     .modal-box {
       background: #fff;
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 20px;
       width: 100%;
       max-width: 340px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
     }
     .modal-box h3 { font-size: 1rem; color: var(--secondary); margin-bottom: 6px; }
     .modal-box p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
     .modal-box input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1.05rem;
       text-align: center;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       margin-bottom: 12px;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    @media (max-width: 650px) {
-      body { padding: 8px; }
-      .form-group.span-2 { grid-column: span 1; }
-      .def-grid { grid-template-columns: 1fr; }
-      .btn-refresh { margin-left: 0; width: 100%; }
-      .export-btns { width: 100%; }
-      .export-btns .btn { flex: 1; }
+    /* Telefonda sağa-sola kaydırmasız uygulama görünümü */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 10px 78px 10px;
+      }
+      header {
+        border-radius: 10px;
+        padding: 11px 14px;
+      }
+      header h1 {
+        font-size: 0.98rem;
+      }
+      .card {
+        padding: 13px;
+        border-radius: 12px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .form-group.span-2 {
+        grid-column: span 1;
+      }
+      .def-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .btn-bar .btn {
+        flex: 1 1 45%;
+      }
+      .btn-refresh {
+        margin-left: 0;
+        flex: 1 1 100% !important;
+      }
+      .export-btns {
+        width: 100%;
+      }
+      .export-btns .btn {
+        flex: 1;
+      }
+      .table-wrap {
+        display: none;
+      }
+      .mobile-list {
+        display: block;
+      }
+      .bottom-nav {
+        display: flex;
+      }
     }
 
     @media print {
       body { background: #fff; padding: 0; }
-      header, .form-card, .filter-bar, .export-btns, .no-print { display: none !important; }
+      header, .form-card, .filter-bar, .export-btns, .bottom-nav, .no-print, .mobile-list { display: none !important; }
+      .table-wrap { display: block !important; overflow: visible !important; }
       .card { border: none; box-shadow: none; padding: 0; }
       th, td { font-size: 0.75rem; padding: 6px 5px; }
     }
@@ -243,13 +482,13 @@
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1>🚒 İtfaiye Araç Malzeme ve Değişim Takip</h1>
+  <header id="topBar">
+    <h1>🚒 İtfaiye Araç Malzeme ve Değişim</h1>
     <div id="syncStatus" class="sync-status">Bağlanıyor...</div>
   </header>
 
   <!-- FORM ALANI -->
-  <div class="card form-card">
+  <div class="card form-card" id="formSection">
     <div class="card-header">
       <div class="card-title" id="formTitle">Yeni Malzeme / Değişim Kaydı</div>
     </div>
@@ -325,7 +564,7 @@
 
     <!-- YENİ PERSONEL / TANIM EKLEME -->
     <div class="def-box">
-      <div class="def-title">Yeni Personel / Tanım Ekle (Google Sheet "Tanimlar" Sayfasına Kaydeder)</div>
+      <div class="def-title">Yeni Personel / Tanım Ekle ("Tanimlar" Sayfasına Kaydeder)</div>
       <div class="def-grid">
         <select id="newDefCategory">
           <option value="PERSONEL">PERSONEL</option>
@@ -339,8 +578,8 @@
     </div>
   </div>
 
-  <!-- FİLTRE VE TABLO ALANI -->
-  <div class="card">
+  <!-- FİLTRE VE LİSTE ALANI -->
+  <div class="card" id="listSection">
     <div class="card-header">
       <div class="card-title">Kayıtlı Malzeme ve Değişim Listesi (<span id="recordCount">0</span>)</div>
       <div class="export-btns">
@@ -357,6 +596,7 @@
       <select id="filterPersonel" onchange="renderTable()"><option value="">Tüm Personeller</option></select>
     </div>
 
+    <!-- MASAÜSTÜ TABLO -->
     <div class="table-wrap">
       <table id="dataTable">
         <thead>
@@ -380,8 +620,20 @@
         </tbody>
       </table>
     </div>
+
+    <!-- MOBİL UYGULAMA KART LİSTESİ -->
+    <div class="mobile-list" id="mobileList">
+      <div style="text-align:center; padding:16px; color:#64748b;">Veriler yükleniyor...</div>
+    </div>
   </div>
 </div>
+
+<!-- MOBİL ALT HIZLI BAR -->
+<nav class="bottom-nav" aria-label="Hızlı Erişim">
+  <button type="button" class="primary-nav" onclick="scrollToEl('formSection')">+ Yeni Kayıt</button>
+  <button type="button" onclick="scrollToEl('listSection')">📋 Kayıtlar</button>
+  <button type="button" onclick="loadData()">↻ Yenile</button>
+</nav>
 
 <!-- ŞİFRE DOĞRULAMA MODALI -->
 <div class="modal-backdrop" id="pinModal">
@@ -417,7 +669,33 @@
     if (searchEl) searchEl.value = "";
   }
 
-  window.addEventListener("DOMContentLoaded", clearSearchBox);
+  function attachManifest() {
+    try {
+      const manifest = {
+        name: "İtfaiye Araç Malzeme Takip",
+        short_name: "İtfaiye Malzeme",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#eef2f6",
+        theme_color: "#1e293b"
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch (e) {}
+  }
+
+  function scrollToEl(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    clearSearchBox();
+    attachManifest();
+  });
   window.addEventListener("pageshow", clearSearchBox);
 
   window.onload = () => {
@@ -490,7 +768,7 @@
   function setStatus(text, isError = false) {
     const el = document.getElementById("syncStatus");
     el.textContent = text;
-    el.style.background = isError ? "#c0392b" : "rgba(255,255,255,0.18)";
+    el.style.background = isError ? "#b91c1c" : "rgba(255, 255, 255, 0.16)";
   }
 
   async function loadData() {
@@ -657,8 +935,8 @@
 
     document.getElementById("formTitle").textContent = `Kayıt Düzenleniyor (Satır #${rec.rowIndex})`;
     document.getElementById("btnAdd").style.display = "none";
-    document.getElementById("btnUpdate").style.display = "inline-block";
-    document.getElementById("btnCancel").style.display = "inline-block";
+    document.getElementById("btnUpdate").style.display = "inline-flex";
+    document.getElementById("btnCancel").style.display = "inline-flex";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -698,7 +976,7 @@
     document.getElementById("degisenPersonel").value = "";
 
     document.getElementById("formTitle").textContent = "Yeni Malzeme / Değişim Kaydı";
-    document.getElementById("btnAdd").style.display = "inline-block";
+    document.getElementById("btnAdd").style.display = "inline-flex";
     document.getElementById("btnUpdate").style.display = "none";
     document.getElementById("btnCancel").style.display = "none";
   }
@@ -734,9 +1012,11 @@
 
     document.getElementById("recordCount").textContent = filteredRecords.length;
     const tbody = document.getElementById("tableBody");
+    const mobileList = document.getElementById("mobileList");
 
     if (filteredRecords.length === 0) {
       tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:16px;">Kayıt bulunamadı.</td></tr>`;
+      mobileList.innerHTML = `<div style="text-align:center; padding:16px; color:#64748b;">Kayıt bulunamadı.</div>`;
       return;
     }
 
@@ -761,6 +1041,30 @@
         <td>${r.aciklama}</td>
       </tr>
     `).join("");
+
+    mobileList.innerHTML = filteredRecords.map(r => `
+      <div class="m-card">
+        <div class="m-card-top">
+          <div>
+            <div class="m-plate">${escapeHtml(r.aracPlakasi || "-")} · ${escapeHtml(r.dolap || "-")}</div>
+            <div class="m-sub">${escapeHtml(r.tarih || "-")} · Adet: <b>${escapeHtml(r.adet || "1")}</b></div>
+          </div>
+          <span class="badge ${getBadgeClass(r.durum)}">${escapeHtml(r.durum || "-")}</span>
+        </div>
+        <div class="m-item">${escapeHtml(r.malzemeAdi || "-")}</div>
+        <div class="m-meta">
+          <span><b>Ekleyen:</b> ${escapeHtml(r.ekleyenPersonel || "-")}</span>
+          <span><b>Değişen:</b> ${escapeHtml(r.degisenPersonel || "-")}</span>
+          <span><b>Değ. Plaka:</b> ${escapeHtml(r.degisimPlakasi || "-")}</span>
+          <span><b>Değ. Tarih:</b> ${escapeHtml(r.degisimTarihi || "-")}</span>
+        </div>
+        ${r.aciklama ? `<div class="m-note"><b>Açıklama:</b> ${escapeHtml(r.aciklama)}</div>` : ""}
+        <div class="m-actions">
+          <button class="btn-sm btn-edit" onclick="requestPin('edit', ${r.rowIndex})">Düzenle</button>
+          <button class="btn-sm btn-del" onclick="requestPin('delete', ${r.rowIndex})">Sil</button>
+        </div>
+      </div>
+    `).join("");
   }
 
   function printPDF() {
@@ -779,7 +1083,7 @@
       "DEĞİŞEN PERSONEL", "AÇIKLAMA"
     ];
 
-    let rowsHtml = "<tr>" + headers.map(h => `<th style="background:#2c3e50;color:#fff;border:1px solid #ccc;">${h}</th>`).join("") + "</tr>";
+    let rowsHtml = "<tr>" + headers.map(h => `<th style="background:#1e293b;color:#fff;border:1px solid #ccc;">${h}</th>`).join("") + "</tr>";
 
     filteredRecords.forEach(r => {
       const cells = [
